@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Process Monitor Dashboard</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+    <script defer src="/static/app.js"></script>
+</head>
+<body>
+    <header class="topbar">
+        <div class="brand">
+            <div class="logo">PM</div>
+            <h1>Process Monitor</h1>
+        </div>
+        <div class="actions">
+            <div class="field">
+                <input id="hostnameInput" placeholder="Filter by hostname" />
+            </div>
+            <button id="refreshBtn" class="btn primary">Refresh</button>
+            <label class="switch" title="Live updates">
+                <input type="checkbox" id="liveToggle" checked>
+                <span class="slider"></span>
+                <span class="switch-label">Live</span>
+            </label>
+            <div class="timestamp">
+                <span class="muted">Last update:</span>
+                <span id="timestamp" class="mono">—</span>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="kpis">
+            <div class="card kpi">
+                <div class="kpi-label">Total Processes</div>
+                <div class="kpi-value" id="totalProcesses">0</div>
+            </div>
+            <div class="card kpi">
+                <div class="kpi-label">Avg CPU %</div>
+                <div class="kpi-value accent" id="avgCpu">0</div>
+            </div>
+            <div class="card kpi">
+                <div class="kpi-label">Avg Memory (MB)</div>
+                <div class="kpi-value accent" id="avgMem">0</div>
+            </div>
+            <div class="card search">
+                <input id="searchInput" placeholder="Search processes by name/PID" />
+            </div>
+        </section>
+
+        <section class="grid two-col">
+            <div class="card">
+                <div class="card-header">
+                    <h2>Process Tree</h2>
+                </div>
+                <ul id="processTree" class="tree"></ul>
+            </div>
+            <div class="card">
+                <div class="card-header">
+                    <h2>Top Usage</h2>
+                    <div class="segmented" role="tablist" aria-label="Metric selector">
+                        <button id="metricCpu" class="seg active" data-metric="cpu">CPU %</button>
+                        <button id="metricMem" class="seg" data-metric="mem">Memory MB</button>
+                    </div>
+                </div>
+                <div class="charts">
+                    <div class="chart-block"><canvas id="usageChart" height="200"></canvas></div>
+                </div>
+                <div class="table-wrap">
+                    <table class="table" id="topTable">
+                        <thead>
+                            <tr><th>PID</th><th>Name</th><th>CPU %</th><th>Mem MB</th></tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </main>
+</body>
+</html>
+
